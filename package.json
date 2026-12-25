@@ -1,0 +1,48 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Twiggy Genie — AI-powered food ordering platform (Phase 1: Dataset Engineering & MySQL Database Architecture)",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "turbo run test",
+    "test:unit": "pnpm --filter @twiggy-genie/database test:unit && pnpm --filter @twiggy-genie/api test:unit",
+    "test:integration": "pnpm --filter @twiggy-genie/database test:integration && pnpm --filter @twiggy-genie/api test:integration",
+    "dev:api": "pnpm --filter @twiggy-genie/api dev",
+    "dev:web": "pnpm --filter @twiggy-genie/web dev",
+    "build:web": "pnpm --filter @twiggy-genie/web build",
+    "start:api": "pnpm --filter @twiggy-genie/api start",
+    "start:web": "pnpm --filter @twiggy-genie/web start",
+    "db:init": "pnpm --filter @twiggy-genie/database db:init",
+    "db:generate": "pnpm --filter @twiggy-genie/database db:generate",
+    "db:migrate": "pnpm --filter @twiggy-genie/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @twiggy-genie/database db:migrate:deploy",
+    "db:seed": "pnpm --filter @twiggy-genie/database db:seed",
+    "db:health": "pnpm --filter @twiggy-genie/database db:health",
+    "db:explain": "pnpm --filter @twiggy-genie/database db:explain",
+    "dataset:process": "pnpm --filter @twiggy-genie/database dataset:process",
+    "dataset:compare": "pnpm --filter @twiggy-genie/database dataset:compare",
+    "eval:validate": "pnpm --filter @twiggy-genie/evaluation eval:validate",
+    "eval:list": "pnpm --filter @twiggy-genie/evaluation eval:list",
+    "eval:run": "pnpm --filter @twiggy-genie/evaluation eval:run",
+    "eval:report": "pnpm --filter @twiggy-genie/evaluation eval:report",
+    "eval:compare": "pnpm --filter @twiggy-genie/evaluation eval:compare",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.25.0",
+    "globals": "^16.0.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.0"
+  }
+}

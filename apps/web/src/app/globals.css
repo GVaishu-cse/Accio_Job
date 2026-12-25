@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-primary: var(--tg-primary);
+  --color-primary-hover: var(--tg-primary-hover);
+  --color-primary-soft: var(--tg-primary-soft);
+  --color-primary-foreground: var(--tg-primary-foreground);
+
+  --color-accent: var(--tg-accent);
+  --color-accent-hover: var(--tg-accent-hover);
+  --color-accent-soft: var(--tg-accent-soft);
+  --color-accent-foreground: var(--tg-accent-foreground);
+
+  --color-secondary: var(--tg-secondary);
+  --color-secondary-hover: var(--tg-secondary-hover);
+  --color-secondary-foreground: var(--tg-secondary-foreground);
+
+  --color-background: var(--tg-bg);
+  --color-surface: var(--tg-surface);
+  --color-surface-elevated: var(--tg-surface-elevated);
+  --color-surface-muted: var(--tg-surface-muted);
+  --color-surface-ink: var(--tg-surface-ink);
+
+  --color-foreground: var(--tg-text);
+  --color-muted-foreground: var(--tg-text-secondary);
+  --color-subtle-foreground: var(--tg-text-muted);
+
+  --color-border: var(--tg-border);
+  --color-border-strong: var(--tg-border-strong);
+
+  --color-success: var(--tg-success);
+  --color-success-soft: var(--tg-success-soft);
+  --color-warning: var(--tg-warning);
+  --color-warning-soft: var(--tg-warning-soft);
+  --color-error: var(--tg-error);
+  --color-error-soft: var(--tg-error-soft);
+
+  --color-veg: var(--tg-veg);
+  --color-jain: var(--tg-jain);
+  --color-egg: var(--tg-egg);
+  --color-nonveg: var(--tg-nonveg);
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--tg-bg);
+    color: var(--tg-text);
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--tg-bg);
+    color: var(--tg-text);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-fraunces), "Georgia", serif;
+    font-feature-settings: "ss01" 1, "cv01" 1;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--tg-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+  }
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Editorial hairline divider */
+.hairline {
+  border-color: var(--tg-border);
+}
+
+/* Subtle paper grain background texture using pure CSS */
+.canvas-editorial {
+  background-color: var(--tg-bg);
+  background-image: radial-gradient(
+    rgba(26, 58, 47, 0.035) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 20px 20px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
