@@ -1,3 +1,4 @@
+import type { IncomingMessage, ServerResponse } from "node:http";
 import Fastify, { type FastifyInstance } from "fastify";
 import {
   checkDatabaseHealth,
@@ -407,6 +408,7 @@ export async function buildApp(
     reply.status(200).send({
       status: "ok",
       service: "twiggy-genie-api",
+      mcpMode: config.mcp.statelessMode ? "stateless" : "stateful",
       mcpActiveSessions: mcpSessionManager.activeSessionCount,
     });
   };
@@ -420,13 +422,27 @@ export async function buildApp(
     reply.status(health.healthy ? 200 : 503).send({
       status: health.healthy ? "ok" : "degraded",
       database: {
+        provider: health.provider,
         connected: health.connected,
         healthy: health.healthy,
-        mysqlVersion: health.mysqlVersion,
+        databaseVersion: health.databaseVersion,
         counts: health.counts,
       },
     });
   };
+
+  app.get(
+    "/",
+    {
+      schema: { tags: ["Health"], summary: "Service metadata" },
+    },
+    async () => ({
+      service: "twiggy-genie-api",
+      status: "ok",
+      health: "/api/health",
+      mcp: "/mcp",
+    }),
+  );
 
   app.get(
     "/health",
@@ -439,7 +455,7 @@ export async function buildApp(
   app.get(
     "/health/ready",
     {
-      schema: { tags: ["Health"], summary: "MySQL readiness probe" },
+      schema: { tags: ["Health"], summary: "Database readiness probe" },
     },
     handleReadiness,
   );
@@ -449,7 +465,7 @@ export async function buildApp(
     {
       schema: {
         tags: ["Health"],
-        summary: "Service and MySQL readiness health check",
+        summary: "Service and database readiness health check",
       },
     },
     handleReadiness,
@@ -467,8 +483,35 @@ export async function buildApp(
   await app.register(mcpRoutes, {
     sessionManager: mcpSessionManager,
     auditLogger: mcpAuditLogger,
+    stateless: config.mcp.statelessMode,
   });
   await app.register(chatRoutes);
 
   return app;
+}
+
+let serverlessAppPromise: Promise<FastifyInstance> | null = null;
+
+function getServerlessApp(): Promise<FastifyInstance> {
+  if (!serverlessAppPromise) {
+    const config = loadAppConfig();
+    serverlessAppPromise = buildApp({ config })
+      .then(async (app) => {
+        await app.ready();
+        return app;
+      })
+      .catch((error) => {
+        serverlessAppPromise = null;
+        throw error;
+      });
+  }
+  return serverlessAppPromise;
+}
+
+export default async function handler(
+  req: IncomingMessage,
+  res: ServerResponse,
+): Promise<void> {
+  const app = await getServerlessApp();
+  app.server.emit("request", req, res);
 }
